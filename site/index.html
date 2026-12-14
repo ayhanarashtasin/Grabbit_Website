@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grabbit — You link it. I grab it.</title>
+<meta name="description" content="Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grabbit — You link it. I grab it.">
+<meta property="og:description" content="Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.">
+<meta name="theme-color" content="#EFEEEA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chewy-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"></path></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path><path d="M16.5 7.5v.01"></path></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"></path></symbol>
+</svg>
+<div class="page">
+
+<!-- NAV -->
+<header class="sec" style="padding: 22px 0">
+<div class="wrap row-between">
+<a class="logo-link" href="#top" aria-label="Grabbit home" style="display: flex; align-items: center"><img class="nav-logo" src="assets/logo.svg" alt="Grabbit" width="1825" height="479"></a>
+<nav class="navlinks" aria-label="Main" style="display: flex; gap: 40px; align-items: center">
+<a href="#how">How it works</a>
+<a href="#features">Features</a>
+<a href="#faq">FAQ</a>
+</nav>
+<a class="btn btn-sm" href="https://t.me/YOUR_BOT">Open in Telegram</a>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section id="top" class="sec hero wiggle-scope hero-pad" style="padding: 32px 0 100px">
+<div class="wrap hero-grid">
+<div class="intro">
+<h1 class="h hero-title">You link it.<br>I grab it.</h1>
+<p class="hero-sub hero-seq" style="--d: 70ms; margin: 0; font-size: 21px; line-height: 1.55; max-width: 520px; color: #2b2b2b">Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.</p>
+<div class="hero-seq" style="--d: 150ms; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 4px">
+<a class="btn cta-main" href="https://t.me/YOUR_BOT">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plane"></use></svg>
+Open in Telegram</a>
+<a class="textlink" href="#how">See how it works
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+</div>
+<div class="hero-seq" style="--d: 230ms; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #3a3a3a">Grabs from</span>
+<button type="button" class="app-dot" data-platform="instagram" aria-label="Show Instagram demo" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-instagram"></use></svg></button>
+<button type="button" class="app-dot" data-platform="x" aria-label="Show X demo" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"></use></svg></button>
+<button type="button" class="app-dot" data-platform="tiktok" aria-label="Show TikTok demo" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiktok"></use></svg></button>
+</div>
+</div>
+
+<div class="hero-visual" style="position: relative; display: flex; justify-content: center; min-height: 760px">
+<!-- doodles -->
+<svg class="hero-doodle" aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#121212" stroke-width="3.5" stroke-linecap="round" style="position: absolute; right: 40px; top: 84px"><path d="M8 30h14"></path><path d="M14 14l10 8"></path><path d="M30 6v13"></path></svg>
+
+<div class="phone-wrap hero-phone" style="position: relative; width: 330px; margin-top: 118px">
+<div class="phone-tilt" style="position: relative">
+<!-- rabbit peeking from behind the phone -->
+<button type="button" class="rabbit-btn hero-rabbit" aria-label="Play peek-a-boo with Grabbit" style="position: absolute; z-index: 0; width: 210px; top: -152px; right: -46px">
+<svg class="rabbit-eyes" aria-hidden="true" viewBox="0 0 240 230" style="width: 100%; display: block; overflow: visible">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#121212"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#121212"></path></g>
+<path d="M56 230C52 154 78 118 122 116c46-2 70 36 66 114Z" fill="#121212"></path>
+<g class="eye"><circle cx="104" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="107" cy="169" r="7.5" fill="#121212"></circle></g>
+<g class="eye"><circle cx="146" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="149" cy="169" r="7.5" fill="#121212"></circle></g>
+</svg>
+</button>
+<!-- phone -->
+<div style="position: relative; z-index: 1; width: 330px; height: 640px; background: #121212; border-radius: 48px; padding: 10px">
+<div style="height: 100%; border-radius: 38px; overflow: hidden; background: #F4EFFD; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 12px; padding: 22px 16px 14px; background: #fff; border-bottom: 2.5px solid #121212">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+<div style="width: 42px; height: 42px; border-radius: 50%; background: #D9C6F7; border: 2.5px solid #121212; display: flex; align-items: flex-end; justify-content: center; overflow: hidden">
+<svg class="rabbit-eyes" aria-hidden="true" viewBox="40 0 160 230" style="width: 30px; display: block">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#121212"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#121212"></path></g>
+<path d="M56 230C52 154 78 118 122 116c46-2 70 36 66 114Z" fill="#121212"></path>
+<g class="eye"><circle cx="104" cy="166" r="17" fill="#fff"></circle><circle class="pupil" cx="107" cy="169" r="7.5" fill="#121212"></circle></g>
+<g class="eye"><circle cx="146" cy="166" r="17" fill="#fff"></circle><circle class="pupil" cx="149" cy="169" r="7.5" fill="#121212"></circle></g>
+</svg>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<span style="font-weight: 800; font-size: 16px">Grabbit</span>
+<span style="font-size: 12px; color: #555">bot</span>
+</div>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#121212"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+</div>
+<div class="demo-chat" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px; background-color: #F4EFFD; background-image: radial-gradient(#D9C6F7 1.4px, transparent 1.6px); background-size: 18px 18px">
+<span style="align-self: center; font-size: 11px; font-weight: 700; background: #fff; border: 2px solid #121212; border-radius: 999px; padding: 3px 10px">Today</span>
+<div class="demo-out" style="align-self: flex-end; max-width: 240px; background: #F3EC78; border: 2.5px solid #121212; border-radius: 18px 18px 4px 18px; padding: 10px 12px 6px">
+<div class="demo-url" style="font-size: 14px; font-weight: 600; text-decoration: underline; word-break: break-all; line-height: 1.35">tiktok.com/@hoppy.clips/video/7310245</div>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11px; color: #3a3a3a; margin-top: 4px">9:41
+<svg class="demo-ticks" aria-hidden="true" width="16" height="12" viewBox="0 0 22 12" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="tick1" pathLength="100" d="m1 6 4 4 8-8"></path><path class="tick2" pathLength="100" d="m9 10 1 0 8-8"></path></svg></div>
+</div>
+<div class="demo-reply-slot" style="position: relative; align-self: flex-start; width: 240px">
+<div class="demo-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="demo-in" style="width: 100%; background: #fff; border: 2.5px solid #121212; border-radius: 18px 18px 18px 4px; padding: 10px">
+<div style="font-weight: 800; font-size: 15px; margin: 2px 2px 10px">Got it! Here's your file</div>
+<div class="demo-video" style="position: relative; height: 214px; border-radius: 12px; border: 2.5px solid #121212; background: #3D2A7A; overflow: hidden">
+<div class="demo-orb-y" style="position: absolute; width: 150px; height: 150px; border-radius: 50%; background: #F3EC78; left: -40px; bottom: -60px"></div>
+<div class="demo-orb-p" style="position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #D9C6F7; right: -30px; top: -30px; border: 2.5px solid #121212"></div>
+<svg class="demo-ring" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="25" fill="rgba(18,18,18,.55)" stroke="rgba(255,255,255,.3)" stroke-width="4.5"></circle>
+<circle class="demo-ring-bar" cx="32" cy="32" r="25" fill="none" stroke="#F3EC78" stroke-width="4.5" stroke-linecap="round" pathLength="100" transform="rotate(-90 32 32)"></circle>
+</svg>
+<button type="button" class="demo-play" aria-label="Play demo video" style="position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: #fff; border: 3px solid #121212; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+<svg class="ic-play" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="#121212" stroke="#121212" stroke-width="2" stroke-linejoin="round"></path></svg>
+<svg class="ic-pause" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14" rx="1" fill="#121212"></rect><rect x="13.5" y="5" width="4.5" height="14" rx="1" fill="#121212"></rect></svg>
+</button>
+<span class="demo-time" style="position: absolute; right: 8px; bottom: 8px; font-size: 11px; font-weight: 700; color: #fff; background: #121212; border-radius: 6px; padding: 3px 7px">0:24</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; margin: 10px 2px 2px; font-size: 12px; font-weight: 600">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+<span class="demo-meta">video.mp4 · HD · no watermark</span></div>
+<div style="text-align: right; font-size: 11px; color: #555; margin-top: 2px">9:41</div>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px 14px; background: #fff; border-top: 2.5px solid #121212">
+<button type="button" class="demo-input" aria-label="Paste a link, replay demo" style="flex: 1; min-width: 0; height: 40px; border-radius: 999px; border: 2px solid #121212; background: #fff; display: flex; align-items: center; padding: 0 14px; font-family: inherit; font-size: 14px; color: #666; cursor: pointer; text-align: left"><span class="demo-input-text">Paste a link…</span></button>
+<button type="button" class="send demo-send" aria-label="Send link in demo">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plane"></use></svg>
+</button>
+</div>
+</div>
+</div>
+<!-- paws gripping the phone -->
+<div class="paw paw-l" aria-hidden="true" style="position: absolute; z-index: 2; top: -9px; left: 210px; width: 36px; height: 22px; border-radius: 50%; background: #121212; border: 3px solid #EFEEEA"></div>
+<div class="paw paw-r" aria-hidden="true" style="position: absolute; z-index: 2; top: -9px; left: 282px; width: 36px; height: 22px; border-radius: 50%; background: #121212; border: 3px solid #EFEEEA"></div>
+</div>
+</div>
+<div id="demo-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</div>
+</div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="sec sec-pad reveal-sec" style="padding: 20px 0 140px">
+<div class="wrap">
+<div class="sec-head reveal" style="--d: 0ms">
+<h2 class="h h2">Supported platforms</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 560px; color: #2b2b2b">Paste a public link from any of these and Grabbit digs out the file.</p>
+</div>
+<div class="grid3">
+<article class="lift card-plat card lilac reveal" style="--d: 70ms; transform: rotate(-1.2deg)">
+<div class="plat-head">
+<div class="plat-icon">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-instagram"></use></svg>
+</div>
+<h3 class="h plat-name">Instagram</h3>
+</div>
+<div class="grabs-label">Grabs</div>
+<ul class="checks">
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Reels</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Posts</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Carousels</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Stories</li>
+</ul>
+</article>
+<article class="lift card-plat card yellow reveal" style="--d: 140ms; transform: rotate(1deg)">
+<div class="plat-head">
+<div class="plat-icon">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"></use></svg>
+</div>
+<h3 class="h plat-name">X (Twitter)</h3>
+</div>
+<div class="grabs-label">Grabs</div>
+<ul class="checks">
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Videos</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>GIFs</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Images</li>
+</ul>
+</article>
+<article class="lift card-plat card white reveal" style="--d: 210ms; transform: rotate(-0.8deg)">
+<div class="plat-head">
+<div class="plat-icon">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tiktok"></use></svg>
+</div>
+<h3 class="h plat-name">TikTok</h3>
+</div>
+<div class="grabs-label">Grabs</div>
+<ul class="checks">
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Videos without watermark</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Photo slides</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="sec how-pad reveal-sec" style="background: #D9C6F7; border-top: 3px solid #121212; border-bottom: 3px solid #121212; padding: 150px 0 110px">
+<!-- rabbit popping out of a hole on the section edge -->
+<button type="button" class="rabbit-btn hole-rabbit" aria-label="Make Grabbit duck into the hole" style="position: absolute; z-index: 2; width: 170px; top: -146px; left: calc(50% - 85px)">
+<svg class="rabbit-eyes" aria-hidden="true" viewBox="0 0 240 230" style="width: 100%; display: block; overflow: visible">
+<defs><clipPath id="clip-how-hole"><path d="M-40 -80 H280 V206 H208 A86 13 0 0 1 36 206 H-40 Z"></path></clipPath></defs>
+<ellipse cx="122" cy="206" rx="112" ry="22" fill="#EFEEEA" stroke="#121212" stroke-width="7"></ellipse>
+<ellipse cx="122" cy="206" rx="86" ry="13" fill="#121212"></ellipse>
+<g clip-path="url(#clip-how-hole)"><g class="hole-pop">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#121212"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#121212"></path></g>
+<path d="M56 206C52 154 78 118 122 116c46-2 70 36 66 90Z" fill="#121212"></path>
+<g class="eye"><circle cx="104" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="104" cy="170" r="7.5" fill="#121212"></circle></g>
+<g class="eye"><circle cx="146" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="146" cy="170" r="7.5" fill="#121212"></circle></g>
+</g></g>
+</svg>
+</button>
+<div class="wrap">
+<div class="sec-head reveal" style="--d: 0ms; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; margin-bottom: 64px">
+<h2 class="h h2">How it works</h2>
+</div>
+<div class="steps" style="position: relative">
+<svg class="arrow-doodle arrow-1" aria-hidden="true" viewBox="0 0 56 40" fill="none" stroke="#121212" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="left: calc(33.33% - 40px)"><path class="arr-shaft" pathLength="100" d="M4 26c10-14 26-18 44-10"></path><path class="arr-head" pathLength="100" d="m40 8 9 8-10 6"></path></svg>
+<svg class="arrow-doodle arrow-2" aria-hidden="true" viewBox="0 0 56 40" fill="none" stroke="#121212" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="left: calc(66.66% - 16px)"><path class="arr-shaft" pathLength="100" d="M4 26c10-14 26-18 44-10"></path><path class="arr-head" pathLength="100" d="m40 8 9 8-10 6"></path></svg>
+
+<article class="lift card step cream reveal" style="--d: 70ms">
+<div class="step-head">
+<span class="h step-num">01</span>
+<span class="h step-title">Copy</span>
+</div>
+<button type="button" class="step-illus step-illus-1" aria-label="Replay Copy the link illustration" style="height: 180px; border-radius: 18px; border: 2.5px solid #121212; background: #fff; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<span class="s1-pill" style="display: flex; align-items: center; gap: 8px; border: 2.5px solid #121212; border-radius: 999px; padding: 10px 16px; background: #F4EFFD; font-size: 14px; font-weight: 600">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>
+instagram.com/reel/C9x…</span>
+<span class="s1-btn" style="position: absolute; right: 30px; bottom: 26px; display: flex; align-items: center; gap: 6px; background: #121212; color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 800">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>Copy link</span>
+<svg class="s1-cursor" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="position: absolute; right: 18px; bottom: 6px"><path d="M4 2l16 9-7 2-3 7Z" fill="#fff" stroke="#121212" stroke-width="2" stroke-linejoin="round"></path></svg>
+</button>
+<h3 class="h step-title">Copy the link</h3>
+<p class="step-text">Tap Share on any Instagram, X or TikTok post and hit Copy link.</p>
+</article>
+
+<article class="lift card step cream reveal" style="--d: 140ms">
+<div class="step-head">
+<span class="h step-num">02</span>
+<span class="h step-title">Paste</span>
+</div>
+<button type="button" class="step-illus step-illus-2" aria-label="Replay Paste it to Grabbit illustration" style="height: 180px; border-radius: 18px; border: 2.5px solid #121212; background: #F4EFFD; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; padding: 0 22px">
+<span class="s2-bubble" style="align-self: flex-end; background: #F3EC78; border: 2.5px solid #121212; border-radius: 16px 16px 4px 16px; padding: 8px 12px; font-size: 13px; font-weight: 600; text-decoration: underline">x.com/hopper/status/18…</span>
+<span style="display: flex; align-items: center; gap: 10px; width: 100%">
+<span style="flex: 1; height: 40px; border-radius: 999px; border: 2px solid #121212; background: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: #666">Message Grabbit</span>
+<span class="send s2-send">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plane"></use></svg>
+</span>
+</span>
+<svg class="s2-sparks" aria-hidden="true" width="44" height="30" viewBox="0 0 60 40" fill="none" stroke="#121212" stroke-width="3.5" stroke-linecap="round" style="position: absolute; left: 16px; top: 14px"><path d="M6 30h14"></path><path d="M12 14l10 8"></path><path d="M28 4v13"></path></svg>
+</button>
+<h3 class="h step-title">Paste it to Grabbit</h3>
+<p class="step-text">Open the Grabbit chat in Telegram and send the link as a message.</p>
+</article>
+
+<article class="lift card step cream reveal" style="--d: 210ms">
+<div class="step-head">
+<span class="h step-num">03</span>
+<span class="h step-title">Grab</span>
+</div>
+<button type="button" class="step-illus step-illus-3" aria-label="Replay Get your file illustration" style="height: 180px; border-radius: 18px; border: 2.5px solid #121212; background: #fff; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+<svg class="rabbit-eyes" aria-hidden="true" viewBox="0 0 240 230" style="width: 168px; display: block; margin-bottom: -6px">
+<defs><clipPath id="clip-s3-hole"><path d="M-20 -40 H260 V206 H216 A94 18 0 0 1 28 206 H-20 Z"></path></clipPath></defs>
+<ellipse cx="122" cy="206" rx="112" ry="22" fill="#EFEEEA" stroke="#121212" stroke-width="7"></ellipse>
+<ellipse cx="122" cy="206" rx="86" ry="13" fill="#121212"></ellipse>
+<g clip-path="url(#clip-s3-hole)"><g class="step3-pop">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#121212"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#121212"></path></g>
+<path d="M56 206C52 154 78 118 122 116c46-2 70 36 66 90Z" fill="#121212"></path>
+<g class="eye"><circle cx="102" cy="150" r="15" fill="#EFEEEA"></circle><circle class="pupil" cx="104" cy="146" r="6.5" fill="#121212"></circle></g>
+<g class="eye"><circle cx="142" cy="150" r="15" fill="#EFEEEA"></circle><circle class="pupil" cx="144" cy="146" r="6.5" fill="#121212"></circle></g>
+<g transform="rotate(-8 122 186)">
+<path d="M92 166h50l14 14v34H92Z" fill="#F3EC78" stroke="#121212" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M142 166v14h14" fill="none" stroke="#121212" stroke-width="5" stroke-linejoin="round"></path>
+<text x="122" y="204" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="800" font-size="17" fill="#121212">MP4</text>
+</g>
+<ellipse cx="86" cy="186" rx="13" ry="10" fill="#121212"></ellipse>
+<ellipse cx="160" cy="180" rx="13" ry="10" fill="#121212"></ellipse>
+</g></g>
+</svg>
+</button>
+<h3 class="h step-title">Get your file</h3>
+<p class="step-text">Grabbit hops back with the video or photos, ready to save or share.</p>
+</article>
+</div>
+<div class="reveal" style="--d: 280ms; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 48px">
+<span style="font-weight: 700; font-size: 17px">Works on</span>
+<ul class="checks" style="flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px 26px">
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Phone</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Desktop</li>
+<li><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>Telegram Web</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="sec sec-pad reveal-sec" style="padding: 120px 0 130px">
+<div class="wrap">
+<div class="sec-head reveal" style="--d: 0ms">
+<h2 class="h h2">Features</h2>
+</div>
+<div class="bento">
+<article class="lift span2 card-pad card yellow reveal" style="--d: 70ms">
+<div class="f-icon white">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M14 9v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1z"></path><path d="M7 15V9"></path><path d="M10 15V9"></path><path d="M7 12h3"></path></svg>
+</div>
+<h3 class="h f-title" style="font-size: 40px; margin-bottom: 12px">High quality downloads</h3>
+<p class="f-text" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 420px">Grabbit fetches the best version the platform serves, so your clip looks like the original.</p>
+<span class="h hide-mobile" aria-hidden="true" style="position: absolute; right: 30px; top: 28px; font-size: 40px; background: #fff; border: 3px solid #121212; border-radius: 16px; padding: 6px 14px 2px; transform: rotate(8deg)">HD</span>
+</article>
+<article class="lift card-pad card lilac reveal" style="--d: 140ms">
+<div class="f-icon white">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>
+</div>
+<h3 class="h f-title">No watermarks</h3>
+<p class="f-text">TikTok videos arrive clean, with no logo bouncing around the corner.</p>
+</article>
+<article class="lift card-pad card white reveal" style="--d: 210ms">
+<div class="f-icon lilac">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="3"></rect><path d="M3 15V6a3 3 0 0 1 3-3h9"></path></svg>
+</div>
+<h3 class="h f-title">Carousels &amp; multi-photo posts</h3>
+<p class="f-text">One link in, every photo and slide back as an album.</p>
+</article>
+<article class="lift card-pad card white reveal" style="--d: 280ms">
+<div class="f-icon yellow">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"></path></svg>
+</div>
+<h3 class="h f-title">Super fast</h3>
+<p class="f-text">Paste, hop, done. No ads to click through, no waiting pages.</p>
+</article>
+<article class="lift card-pad card lilac reveal" style="--d: 350ms">
+<div class="f-icon white">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+</div>
+<h3 class="h f-title">Private</h3>
+<p class="f-text">Files aren't stored. Once it's delivered, Grabbit forgets it.</p>
+</article>
+<article class="lift span2 card-pad card black free-card reveal" style="--d: 420ms; min-height: 250px">
+<h3 class="h f-free" style="font-size: 84px; color: #F3EC78; margin-bottom: 10px">Free</h3>
+<p class="f-text" style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 330px; color: #f2f2f2">No sign-up, no subscription, no catch. Open the chat and paste.</p>
+<!-- rabbit peeking over the card's bottom edge -->
+<svg class="free-rabbit rabbit-eyes" aria-hidden="true" viewBox="0 0 240 230" style="position: absolute; width: 150px; right: 22px; bottom: -42px">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#D9C6F7"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#D9C6F7"></path></g>
+<path d="M56 230C52 154 78 118 122 116c46-2 70 36 66 114Z" fill="#D9C6F7"></path>
+<g class="eye"><circle cx="104" cy="166" r="17" fill="#121212"></circle><circle class="pupil" cx="100" cy="162" r="6" fill="#fff"></circle></g>
+<g class="eye"><circle cx="146" cy="166" r="17" fill="#121212"></circle><circle class="pupil" cx="142" cy="162" r="6" fill="#fff"></circle></g>
+</svg>
+</article>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec sec-pad reveal-sec" style="background: #D9C6F7; border-top: 3px solid #121212; padding: 120px 0 130px">
+<div class="wrap faq-grid">
+<div class="reveal" style="--d: 0ms; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<h2 class="h h2">Frequently asked questions</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2b2b2b">Still stuck? Message Grabbit in Telegram and type <strong>/help</strong>.</p>
+<!-- rabbit diving into a hole -->
+<svg class="dive" aria-hidden="true" viewBox="0 0 260 220" style="width: 280px; margin-top: 18px">
+<g class="dive-lines">
+<path d="M96 40l-6-18" stroke="#121212" stroke-width="5" stroke-linecap="round"></path>
+<path d="M130 30V10" stroke="#121212" stroke-width="5" stroke-linecap="round"></path>
+<path d="M164 40l6-18" stroke="#121212" stroke-width="5" stroke-linecap="round"></path>
+</g>
+<ellipse cx="130" cy="186" rx="120" ry="26" fill="#EFEEEA" stroke="#121212" stroke-width="7"></ellipse>
+<ellipse cx="130" cy="186" rx="92" ry="15" fill="#121212"></ellipse>
+<g class="dive-body">
+<path d="M88 186c-4-40 12-74 42-76 30-2 46 34 42 76Z" fill="#121212"></path>
+<g class="dive-leg-l"><path d="M98 120c-18-12-30-40-24-60 6-14 26-4 32 18 4 14 4 30 2 42Z" fill="#121212"></path></g>
+<g class="dive-leg-r"><path d="M162 120c18-12 30-40 24-60-6-14-26-4-32 18-4 14-4 30-2 42Z" fill="#121212"></path></g>
+<circle cx="130" cy="104" r="17" fill="#EFEEEA" stroke="#121212" stroke-width="6"></circle>
+</g>
+</svg>
+</div>
+<div>
+<details class="faq reveal" style="--d: 70ms" open="">
+<summary>Is it free?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>Yes. Grabbit is free to use, with no sign-up and no subscription.</p>
+</details>
+<details class="faq reveal" style="--d: 140ms">
+<summary>Is it safe?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>Grabbit only needs the link you send. It never asks for your passwords or logins, and files aren't stored after they're delivered.</p>
+</details>
+<details class="faq reveal" style="--d: 210ms">
+<summary>Do I need to install anything?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>No. Grabbit lives inside Telegram, so it works on your phone, on desktop and in Telegram Web.</p>
+</details>
+<details class="faq reveal" style="--d: 280ms">
+<summary>Which links work?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>Public links from Instagram (Reels, posts, carousels, stories), X (videos, GIFs, images) and TikTok (videos and photo slides).</p>
+</details>
+<details class="faq reveal" style="--d: 350ms">
+<summary>Why didn't my link work?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>Usually the post is private, deleted or restricted, or the link got cut short. Copy it again with the app's Share button and resend it.</p>
+</details>
+<details class="faq reveal" style="--d: 420ms">
+<summary>Can I download private posts?<span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg></span></summary>
+<p>No. Grabbit can only grab public content. Anything behind a login stays in its own burrow.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="sec sec-pad wiggle-scope reveal-sec" style="background: #3D2A7A; color: #fff; border-top: 3px solid #121212; padding: 130px 0 140px; overflow: hidden">
+<div class="wrap cta-grid">
+<div class="intro reveal" style="--d: 0ms">
+<h2 class="h cta-title" style="font-size: 92px; color: #fff">Ready to go down the rabbit hole?</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; max-width: 500px; color: #E6DDFA">Open Grabbit, paste your first link and let the rabbit do the digging.</p>
+<a class="btn btn-y cta-main" href="https://t.me/YOUR_BOT" style="margin-top: 6px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plane"></use></svg>
+Open in Telegram</a>
+</div>
+<div class="qr-wrap reveal" style="--d: 140ms; position: relative; width: 320px; margin: 110px 0 0 auto">
+<svg class="qr-rabbit rabbit-eyes" aria-hidden="true" viewBox="0 0 240 230" style="position: absolute; z-index: 0; width: 160px; top: -118px; left: 80px; overflow: visible">
+<g class="ear ear-l"><path d="M84 122C70 84 62 40 74 16 84-2 104 8 108 44c3 26 0 56-2 78Z" fill="#121212"></path></g>
+<g class="ear ear-r"><path d="M136 122c2-32 10-70 28-92 16-18 36-8 26 24-8 26-22 50-32 72Z" fill="#121212"></path></g>
+<path d="M56 230C52 154 78 118 122 116c46-2 70 36 66 114Z" fill="#121212"></path>
+<g class="eye"><circle cx="104" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="104" cy="172" r="7.5" fill="#121212"></circle></g>
+<g class="eye"><circle cx="146" cy="166" r="17" fill="#EFEEEA"></circle><circle class="pupil" cx="146" cy="172" r="7.5" fill="#121212"></circle></g>
+</svg>
+<div style="position: relative; z-index: 1; background: #EFEEEA; color: #121212; border: 3px solid #121212; border-radius: 28px; padding: 24px; transform: rotate(2.5deg); display: flex; flex-direction: column; gap: 16px">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #fff; border: 2.5px dashed #121212; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #555">QR code</div>
+<div class="h" style="font-size: 30px; text-align: center">Scan to open on your phone</div>
+<div style="text-align: center; font-size: 14px; font-weight: 600; color: #444">t.me/YOUR_BOT</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="sec foot" style="background: #3D2A7A; color: #fff; border-top: 2px solid #5B48A0; padding: 44px 0 52px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div class="foot-row row-between">
+<img class="foot-logo" src="assets/logo-white.svg" alt="Grabbit" width="1844" height="516" loading="lazy">
+<nav aria-label="Footer" style="display: flex; gap: 32px; flex-wrap: wrap">
+<a href="https://t.me/YOUR_BOT">Telegram</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+</div>
+<div class="foot-row" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: #E6DDFA">
+<span>Only download content you have the rights to.</span>
+<span>© 2026 Grabbit</span>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>
