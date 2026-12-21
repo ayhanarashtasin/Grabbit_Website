@@ -3,16 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grabbit — You link it. I grab it.</title>
-<meta name="description" content="Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.">
+<title>Grabbit — Free Telegram Video Downloader (Instagram, X &amp; TikTok)</title>
+<meta name="description" content="Free Telegram bot to download Instagram Reels, X videos, and TikTok videos without watermark. No app, no sign-up, no ads — paste a public link.">
+<link rel="canonical" href="https://grabbit.world/">
+<meta property="og:site_name" content="Grabbit">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Grabbit — You link it. I grab it.">
-<meta property="og:description" content="Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.">
+<meta property="og:url" content="https://grabbit.world/">
+<meta property="og:title" content="Grabbit — Free Telegram Video Downloader (Instagram, X &amp; TikTok)">
+<meta property="og:description" content="Free Telegram bot to download Instagram Reels, X videos, and TikTok videos without watermark. No app, no sign-up, no ads — paste a public link.">
+<meta property="og:image" content="https://grabbit.world/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grabbit Telegram bot preview showing a TikTok link returning an HD video without watermark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grabbit — Free Telegram Video Downloader (Instagram, X &amp; TikTok)">
+<meta name="twitter:description" content="Free Telegram bot to download Instagram Reels, X videos, and TikTok videos without watermark. No app, no sign-up, no ads — paste a public link.">
+<meta name="twitter:image" content="https://grabbit.world/assets/og-image.png">
+<meta name="twitter:image:alt" content="Grabbit Telegram bot preview showing a TikTok link returning an HD video without watermark">
 <meta name="theme-color" content="#EFEEEA">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/chewy-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Grabbit",
+      "url": "https://grabbit.world/",
+      "description": "Free Telegram bot to download Instagram Reels, X videos, and TikTok videos without watermark. No app, no sign-up, no ads.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Telegram, Web, iOS, Android, Desktop",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "sameAs": [
+        "https://t.me/GrabbitOfficialBot",
+        "https://github.com/ayhanarashtasin/Grabbit_Website"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Grabbit is free to use, with no sign-up and no subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Grabbit only needs the link you send. It never asks for your passwords or logins, and files aren't stored after they're delivered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Grabbit lives inside Telegram, so it works on your phone, on desktop and in Telegram Web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which links work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Public links from Instagram (Reels, posts, carousels, stories), X (videos, GIFs, images) and TikTok (videos and photo slides)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why didn't my link work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the post is private, deleted or restricted, or the link got cut short. Copy it again with the app's Share button and resend it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download private posts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Grabbit can only grab public content. Anything behind a login stays in its own burrow."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="script.js" defer></script>
 </head>
 <body>
@@ -45,7 +134,7 @@
 <div class="wrap hero-grid">
 <div class="intro">
 <h1 class="h hero-title">You link it.<br>I grab it.</h1>
-<p class="hero-sub hero-seq" style="--d: 70ms; margin: 0; font-size: 21px; line-height: 1.55; max-width: 520px; color: #2b2b2b">Free Telegram bot that grabs videos and photos from Instagram, X and TikTok. No app, no sign-up.</p>
+<p class="hero-sub hero-seq" style="--d: 70ms; margin: 0; font-size: 21px; line-height: 1.55; max-width: 520px; color: #2b2b2b">Free Telegram video downloader for Instagram, X and TikTok. No watermark, no app, no sign-up.</p>
 <div class="hero-seq" style="--d: 150ms; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 4px">
 <a class="btn cta-main" href="https://t.me/GrabbitOfficialBot">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plane"></use></svg>
