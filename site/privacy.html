@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Grabbit</title>
+<meta name="description" content="How Grabbit handles links, media delivery and privacy on grabbit.world and Telegram.">
 <meta name="theme-color" content="#EFEEEA">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/chewy-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<meta name="robots" content="noindex">
 </head>
 <body>
 <div class="page">
@@ -17,7 +17,7 @@
 <!-- NAV -->
 <header class="sec" style="padding: 22px 0">
 <div class="wrap row-between">
-<a href="index.html#top" aria-label="Grabbit home" style="display: flex; align-items: center"><img class="nav-logo" src="assets/logo.svg" alt="Grabbit" width="1825" height="479"></a>
+<a class="logo-link" href="index.html#top" aria-label="Grabbit home" style="display: flex; align-items: center"><img class="nav-logo" src="assets/logo.svg" alt="Grabbit" width="1825" height="479"></a>
 <nav class="navlinks" aria-label="Main" style="display: flex; gap: 40px; align-items: center">
 <a href="index.html#how">How it works</a>
 <a href="index.html#features">Features</a>
@@ -29,8 +29,23 @@
 
 <main class="wrap legal">
 <h1 class="h h2">Privacy</h1>
-<!-- TODO: replace this paragraph with the real privacy text, then remove the robots noindex tag above. -->
-<p>This page is still being written.</p>
+<p class="legal-meta">Last updated: December 21, 2026</p>
+<p>Grabbit is designed to grab public videos and photos with as little data as possible. No account, no sign-up and no logins are required.</p>
+
+<h2 class="h">What the Telegram bot receives</h2>
+<p>When you send a link to <a href="https://t.me/GrabbiitBot">@GrabbiitBot</a>, Telegram passes your message and basic chat identifiers to the bot so it can reply to you. Grabbit never asks for your passwords, phone number or third-party account credentials.</p>
+
+<h2 class="h">How files are handled</h2>
+<p>Grabbit fetches the public media at the link you send and delivers it back to your Telegram chat. Media files are processed transiently and are not stored after delivery. Temporary technical logs (such as error counts or rate-limit signals) may be kept briefly to keep the bot running smoothly and prevent abuse.</p>
+
+<h2 class="h">This website</h2>
+<p>This website (<code>grabbit.world</code>) is a static page. It does not set tracking cookies, run ad scripts or use third-party analytics. The site is hosted on GitHub Pages, which may process standard connection metadata (such as IP addresses) to serve pages and protect against abuse.</p>
+
+<h2 class="h">Third-party platforms</h2>
+<p>Grabbit runs inside Telegram and fetches public links from Instagram, X and TikTok. Your use of those services is governed by their own privacy policies.</p>
+
+<h2 class="h">Questions</h2>
+<p>If you have a question about privacy or want to reach out, open <a href="https://t.me/GrabbiitBot">Grabbit in Telegram</a> and type <strong>/help</strong>.</p>
 </main>
 
 <!-- FOOTER -->
