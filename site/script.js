@@ -8,7 +8,6 @@
   const on = (el, ev, fn, opt) => el && el.addEventListener(ev, fn, opt);
   const cls = (el, c, v) => el && el.classList.toggle(c, v);
   const rem = (el, ...c) => el && el.classList.remove(...c);
-  const clamp = (v) => Math.max(-1, Math.min(1, v));
   const box = (el) => el.getBoundingClientRect();
   const rmq = matchMedia('(prefers-reduced-motion: reduce)');
   const hmq = matchMedia('(hover: hover) and (pointer: fine)');
@@ -59,7 +58,7 @@
   });
 
   const show = (el) => cls(el, 'in', true);
-  const revealAll = () => $$('#how, .reveal, .arrow-doodle, .dive').forEach(show);
+  const revealAll = () => $$('#how, .reveal').forEach(show);
   const once = (els, threshold, fn) => {
     const io = observe(els, (es) => es.filter((en) => en.intersectionRatio > threshold - 0.01)
       .forEach((en, i) => { io.unobserve(en.target); fn(en.target, i); }), { threshold });
@@ -73,7 +72,6 @@
       el.style.setProperty('--d', Math.max(i, col(el)) * 70 + 'ms');
       show(el);
     });
-    once($$('.arrow-doodle, .dive'), 0.5, show);
     once([$('.hole-rabbit')], 0.9, () => show($('#how')));
     once(steps, 0.6, (el) => setTimeout(() => pulse(el, 'is-play', 1150), 300 + col(el.closest('.reveal')) * 240));
   } else revealAll();
@@ -83,40 +81,48 @@
     || !CSS.supports('interpolate-size', 'allow-keywords')
     || !CSS.supports('selector(details::details-content)')) {
     const anims = new WeakMap();
-    $$('details.faq').forEach((det) => {
+    const faqs = $$('details.faq');
+    const toggleFaq = (det, open) => {
       const sum = $('summary', det);
-      on(sum, 'click', (e) => {
+      if (reduced() || !det.animate) { det.open = open; return; }
+      anims.get(det)?.cancel();
+      const from = det.offsetHeight, b = from - det.clientHeight;
+      if (open) det.open = true;
+      const anim = det.animate(
+        { height: [from + 'px', ((open ? det.scrollHeight : sum.offsetHeight) + b) + 'px'] },
+        { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      );
+      anims.set(det, anim);
+      anim.onfinish = () => { if (!open) det.open = false; anims.delete(det); };
+      anim.oncancel = () => anims.delete(det);
+    };
+    faqs.forEach((det) => {
+      on($('summary', det), 'click', (e) => {
         if (reduced() || !det.animate) return;
         e.preventDefault();
-        anims.get(det)?.cancel();
-        const from = det.offsetHeight, b = from - det.clientHeight, open = !det.open;
-        if (open) det.open = true;
-        const anim = det.animate(
-          { height: [from + 'px', ((open ? det.scrollHeight : sum.offsetHeight) + b) + 'px'] },
-          { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }
-        );
-        anims.set(det, anim);
-        anim.onfinish = () => { if (!open) det.open = false; anims.delete(det); };
-        anim.oncancel = () => anims.delete(det);
+        const open = !det.open;
+        if (open) faqs.forEach((o) => { if (o !== det && o.open) toggleFaq(o, false); });
+        toggleFaq(det, open);
       });
     });
   }
 
-  // Rabbits
-  const num = (el, k) => +el.getAttribute(k);
+  // Rabbits (calibrated to Grabbit_Layers.svg viewBox 0 0 734.2 479.4)
+  const EYE_SPEC = {
+    l: { ex: 300.2, ey: 361.8, px: 306.1, py: 362.0, rx: 10, ry: 8.5 },
+    r: { ex: 467.9, ey: 357.8, px: 468.7, py: 359.2, rx: 10, ry: 8.5 }
+  };
   const ptr = { x: 0, y: 0, on: false };
   const visR = new Set();
   const rMap = new WeakMap();
   const rabbits = $$('svg.rabbit-eyes').map((svg) => {
     const r = {
-      svg, vb: (svg.getAttribute('viewBox') || '0 0 240 230').split(/\s+/).map(Number),
+      svg, vb: (svg.getAttribute('viewBox') || '0 0 734.2 479.4').split(/\s+/).map(Number),
+      flip: svg.dataset.flip === '1' ? -1 : 1,
       qr: svg.classList.contains('qr-rabbit'), t1: 0, t2: 0,
       eyes: $$('g.eye', svg).map((g) => {
-        const [sc, pu] = $$('circle', g);
-        return {
-          pu, ex: num(sc, 'cx'), ey: num(sc, 'cy'), px: num(pu, 'cx'), py: num(pu, 'cy'),
-          maxR: Math.min(7.5, Math.max(0, num(sc, 'r') - num(pu, 'r') - 2)), x: 0, y: 0
-        };
+        const sp = EYE_SPEC[g.dataset.side] || EYE_SPEC.l;
+        return { pu: $('.pupil', g), ...sp, x: 0, y: 0 };
       })
     };
     rMap.set(svg, r);
@@ -130,8 +136,8 @@
     ['pointerleave', 'blur'].forEach((ev) => on(qrBtn, ev, () => { qrLook = false; wake(); }));
   }
 
-  const pTilt = $('.phone-tilt'), holeBtn = $('.hole-rabbit');
-  on($('.hero-rabbit'), 'click', () => pulse(pTilt, 'is-duck', 880));
+  const pStage = $('.phone-stage'), holeBtn = $('.hole-rabbit');
+  on($('.hero-rabbit'), 'click', () => pulse(pStage, 'is-duck', 880));
   on(holeBtn, 'click', () => pulse(holeBtn, 'is-duck', 840));
 
   const stopIdle = (r) => {
@@ -152,14 +158,15 @@
     }, first ? 1400 + Math.random() * 5200 : 3000 + Math.random() * 4000);
   };
 
-  // Phone demo
+  // Phone demo (auto-loops Instagram -> X -> TikTok -> Instagram)
+  const ORDER = ['instagram', 'x', 'tiktok'];
   const PLATS = {
-    tiktok: ['tiktok.com/@hoppy.clips/video/7310245', 'video.mp4 · HD · no watermark'],
     instagram: ['instagram.com/reel/C9x…', 'video.mp4 · HD'],
-    x: ['x.com/hopper/status/18…', 'video.mp4 · HD']
+    x: ['x.com/hopper/status/18…', 'video.mp4 · HD'],
+    tiktok: ['tiktok.com/@hoppy.clips/video/7310245', 'video.mp4 · HD · no watermark']
   };
 
-  const heroSec = doc.getElementById('top'), pWrap = $('.phone-wrap'), liveEl = doc.getElementById('demo-live');
+  const pWrap = $('.phone-wrap'), liveEl = doc.getElementById('demo-live');
   const platBtns = $$('.app-dot[data-platform]');
   const [outEl, urlEl, ticksEl, typingEl, inEl, ringEl, playBtn, timeEl, metaEl, orbY, orbP, inBtn, inTxt, sendBtn] =
     pWrap
@@ -168,14 +175,27 @@
         .map((s) => $(s, pWrap))
       : [];
 
-  const VID_DUR = 4.8;
+  const VID_DUR = 4.8, LOOP_WAIT = 1500;
   const chatEl = outEl?.parentElement;
-  let plat = 'tiktok', runId = 0, timers = [], phoneVis = false;
+  let plat = 'instagram', runId = 0, timers = [], loopT = 0, phoneVis = false, demoDone = false;
   let pending = null, startT = 0, inVis = !hasIO; // pending = [platform, started by visitor]
   let playing = false, elapsed = VID_DUR, prevNow = 0;
 
   const fmtTime = (s) => '0:' + String(Math.min(24, Math.max(0, Math.floor(s)))).padStart(2, '0');
-  const clearDemo = () => { timers.forEach(clearTimeout); timers.length = 0; };
+  const nextPlat = (k) => ORDER[(ORDER.indexOf(k) + 1) % ORDER.length];
+  const clearDemo = () => { timers.forEach(clearTimeout); timers.length = 0; clearTimeout(loopT); loopT = 0; };
+
+  const queueNext = () => {
+    clearTimeout(loopT); loopT = 0;
+    if (!pWrap || !demoDone || playing || !phoneVis || doc.hidden || reduced()) return;
+    const id = runId;
+    loopT = setTimeout(() => {
+      loopT = 0;
+      if (id === runId && demoDone && !playing && phoneVis && !doc.hidden && !reduced()) {
+        runDemo(nextPlat(plat), false);
+      }
+    }, LOOP_WAIT);
+  };
 
   const stopVid = (reset) => {
     playing = false;
@@ -185,6 +205,7 @@
     }
     cls(playBtn, 'is-playing', false);
     playBtn?.setAttribute('aria-label', 'Play demo video');
+    queueNext();
   };
 
   const setInput = (text, typing) => {
@@ -219,6 +240,7 @@
   const runDemo = (key, byUser) => {
     const id = ++runId;
     pending = null;
+    demoDone = false;
     clearTimeout(startT); clearDemo(); setPlat(key);
     if (reduced()) { resetChat(key, false); if (byUser) announce(); return; }
 
@@ -242,7 +264,11 @@
       cls(ringEl, 'is-on', true); void ringEl.offsetWidth; cls(ringEl, 'is-fill', true);
       if (byUser) announce();
     });
-    at(t + 3060, () => { rem(ringEl, 'is-on', 'is-fill'); rem(playBtn, 'is-hidden'); });
+    at(t + 3060, () => {
+      rem(ringEl, 'is-on', 'is-fill'); rem(playBtn, 'is-hidden');
+      demoDone = true;
+      queueNext();
+    });
   };
 
   if (pWrap) {
@@ -258,6 +284,7 @@
     on(playBtn, 'click', () => {
       if (playBtn.classList.contains('is-hidden')) return;
       if (playing) return stopVid(false);
+      clearTimeout(loopT); loopT = 0;
       if (elapsed >= VID_DUR - 0.05) elapsed = 0;
       playing = true; prevNow = 0;
       cls(playBtn, 'is-playing', true);
@@ -267,9 +294,7 @@
     });
   }
 
-  // Shared rAF loop: rabbit eyes, desktop tilt, video playback
-  const tilt = { tx: 0, ty: 0, x: 0, y: 0 };
-  const resetTilt = () => { tilt.tx = tilt.ty = tilt.x = tilt.y = 0; if (pTilt) pTilt.style.transform = ''; };
+  // Shared rAF loop: rabbit eyes & demo video playback
   let raf = 0;
 
   function tick(now) {
@@ -289,11 +314,15 @@
         r.eyes.forEach((e) => {
           let tx = 0, ty = 0;
           if (active) {
-            const dx = gx - (rect.left + (e.ex - vx) * (rect.width / vw));
-            const dy = gy - (rect.top + (e.ey - vy) * (rect.height / vh));
-            const d = Math.hypot(dx, dy), m = d > 1 ? e.maxR * Math.min(1, d / 240) : 0;
-            tx = e.ex + (d > 1 ? (dx / d) * m : 0) - e.px;
-            ty = e.ey + (d > 1 ? (dy / d) * m : 0) - e.py;
+            const sx = rect.width / vw, sy = rect.height / vh;
+            const scrX = r.flip < 0 ? rect.right - (e.ex - vx) * sx : rect.left + (e.ex - vx) * sx;
+            const scrY = rect.top + (e.ey - vy) * sy;
+            const dx = gx - scrX, dy = gy - scrY;
+            const d = Math.hypot(dx, dy), mag = d > 1 ? Math.min(1, d / 240) : 0;
+            const ux = d > 1 ? (dx / d) * mag : 0;
+            const uy = d > 1 ? (dy / d) * mag : 0;
+            tx = e.ex + r.flip * ux * e.rx - e.px;
+            ty = e.ey + uy * e.ry - e.py;
           }
           e.x += (tx - e.x) * 0.2; e.y += (ty - e.y) * 0.2;
           if (Math.abs(tx - e.x) > 0.05 || Math.abs(ty - e.y) > 0.05) more = true;
@@ -301,15 +330,6 @@
           e.pu.style.transform = e.x || e.y ? `translate(${e.x.toFixed(2)}px,${e.y.toFixed(2)}px)` : '';
         });
       });
-    }
-
-    if (!reduced() && pTilt && phoneVis) {
-      tilt.x += (tilt.tx - tilt.x) * 0.14; tilt.y += (tilt.ty - tilt.y) * 0.14;
-      if (Math.abs(tilt.tx - tilt.x) > 0.02 || Math.abs(tilt.ty - tilt.y) > 0.02) more = true;
-      else { tilt.x = tilt.tx; tilt.y = tilt.ty; }
-      pTilt.style.transform = tilt.x || tilt.y
-        ? `perspective(900px) rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)`
-        : '';
     }
 
     if (playing && timeEl) {
@@ -335,14 +355,6 @@
   on(window, 'pointermove', (e) => {
     if (e.pointerType !== 'mouse' || reduced()) return;
     setPtr(e);
-    if (hmq.matches && phoneVis && pTilt && heroSec) {
-      const hr = box(heroSec);
-      if (e.clientY >= hr.top && e.clientY <= hr.bottom) {
-        const pr = box(pTilt);
-        tilt.ty = clamp((e.clientX - (pr.left + pr.width / 2)) / 360) * 4;
-        tilt.tx = -clamp((e.clientY - (pr.top + pr.height / 2)) / 360) * 4;
-      } else tilt.tx = tilt.ty = 0;
-    }
     wake();
   }, { passive: true });
 
@@ -351,7 +363,7 @@
     setPtr(e); wake();
   }, { passive: true });
 
-  on(doc, 'mouseleave', () => { tilt.tx = tilt.ty = 0; wake(); });
+  on(doc, 'mouseleave', () => { ptr.on = false; wake(); });
 
   if (hasIO) {
     observe(rabbits.map((r) => r.svg), (es) => es.forEach((en) => {
@@ -364,16 +376,15 @@
     if (pWrap) {
       observe([pWrap], (es) => {
         phoneVis = es[es.length - 1].isIntersecting;
-        if (phoneVis) return wake();
+        if (phoneVis) { queueNext(); return wake(); }
+        clearTimeout(loopT); loopT = 0;
         if (playing) stopVid(false);
-        resetTilt();
       }, { threshold: 0.25 });
 
-      // Autoplay once. If the input bar is already on screen, start with an empty chat
-      // (24px = the phone's entrance offset)
+      // Autoplay once in view, then loop Instagram -> X -> TikTok
       const first = !reduced() && box(inBtn).bottom - 24 <= innerHeight;
-      if (!reduced()) pending = ['tiktok', false];
-      if (first) resetChat('tiktok', true);
+      if (!reduced()) pending = ['instagram', false];
+      if (first) resetChat('instagram', true);
       observe([inBtn], (es) => {
         inVis = es[es.length - 1].intersectionRatio > 0.89;
         clearTimeout(startT);
@@ -383,15 +394,15 @@
   }
 
   on(doc, 'visibilitychange', () => {
-    if (doc.hidden) { stopLoop(); rabbits.forEach(stopIdle); if (playing) stopVid(false); }
-    else { visR.forEach((r) => nextIdle(r, true)); if (ptr.on || qrLook) wake(); }
+    if (doc.hidden) { stopLoop(); clearTimeout(loopT); loopT = 0; rabbits.forEach(stopIdle); if (playing) stopVid(false); }
+    else { visR.forEach((r) => nextIdle(r, true)); queueNext(); if (ptr.on || qrLook) wake(); }
   });
 
   on(rmq, 'change', () => {
     if (reduced()) {
-      stopLoop(); clearDemo(); clearTimeout(startT); pending = null; revealAll(); resetTilt();
+      stopLoop(); clearDemo(); clearTimeout(startT); pending = null; demoDone = false; revealAll();
       rabbits.forEach((r) => { stopIdle(r); r.eyes.forEach((e) => { e.x = e.y = 0; e.pu.style.transform = ''; }); });
       resetChat(plat, false);
-    } else visR.forEach((r) => nextIdle(r, true));
+    } else { visR.forEach((r) => nextIdle(r, true)); if (phoneVis) runDemo(plat, false); }
   });
 })();

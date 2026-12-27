@@ -75,11 +75,11 @@ section[tabindex="-1"]:focus{outline:none}
 /* Hover-only interactions */
 @media (hover:hover){
 a:hover{color:#3D2A7A}
-.btn:hover{background:#F3EC78;color:#121212;translate:-2px -2px;box-shadow:7px 7px 0 0 #121212}
+.btn:hover{background:#F3EC78;color:#121212;translate:-2px -2px;box-shadow:inset 0 0 0 2.5px #121212,7px 7px 0 0 #121212}
 .btn-y:hover{color:#121212}
 .btn:hover svg{translate:3px -2px}
 .lift:hover{translate:-2px -2px;box-shadow:9px 9px 0 0 #121212}
-.app-dot:hover:not([aria-pressed="true"]){translate:-1px -1px;box-shadow:3px 3px 0 0 #121212}
+.app-dot:hover:not([aria-pressed="true"]){translate:-1px -1px;box-shadow:inset 0 0 0 2.5px #121212,3px 3px 0 0 #121212}
 .navlinks a:hover{color:#121212}
 .navlinks a:hover::after{transform:scaleX(1)}
 .textlink:hover svg{translate:0 3px}
@@ -91,10 +91,12 @@ a:hover{color:#3D2A7A}
 }
 
 /* Rabbits & ears */
-.ear{transform-box:fill-box;transform-origin:50% 100%}
+.ear{transform-box:fill-box}
+.ear-l{transform-origin:57% 80%}
+.ear-r{transform-origin:39% 82%}
 .eye{transform-box:fill-box;transform-origin:50% 50%}
+.rabbit-eyes[data-flip="1"]{transform:scaleX(-1)}
 .rabbit-btn{padding:0;border:0;background:none;cursor:pointer;display:block;min-width:40px;min-height:40px;border-radius:20px;appearance:none;-webkit-appearance:none}
-.free-rabbit{transition:translate .32s var(--spring)}
 @keyframes wigL{0%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}100%{transform:rotate(-8deg)}}
 @keyframes wigR{0%{transform:rotate(0)}30%{transform:rotate(14deg)}60%{transform:rotate(-6deg)}100%{transform:rotate(8deg)}}
 @keyframes blinkEye{0%,100%{scale:1 1}45%,55%{scale:1 .08}}
@@ -106,7 +108,6 @@ a:hover{color:#3D2A7A}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 .wiggle-scope:has(.cta-main:hover) .ear-l{animation:wigL .45s ease-in-out infinite alternate}
 .wiggle-scope:has(.cta-main:hover) .ear-r{animation:wigR .45s ease-in-out infinite alternate}
-.free-card:hover .free-rabbit{translate:0 -18px}
 }
 
 /* Interactive buttons inside phone & step cards */
@@ -143,59 +144,35 @@ a:hover{color:#3D2A7A}
 .demo-ring.is-fill .demo-ring-bar{stroke-dashoffset:0;transition:stroke-dashoffset 1.05s cubic-bezier(.3,.1,.2,1)}
 .demo-play.is-hidden{opacity:0;scale:.55;pointer-events:none;transition:none}
 
-/* Entrances, arrows, rabbit pops & step illustrations (JS + motion allowed only) */
+/* Entrances, rabbit pops & step illustrations (JS + motion allowed only) */
 @keyframes riseIn{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes titleSettle{from{translate:0 10px}to{translate:0 0}}
-@keyframes heroRabbitIn{0%{opacity:0;translate:-16px 112px}22%{opacity:1}72%{opacity:1;translate:0 -8px}100%{opacity:1;translate:0 0}}
-@keyframes pawGrip{0%{opacity:0;translate:0 -10px;scale:.72}65%{opacity:1;translate:0 2px;scale:1.08}100%{opacity:1;translate:0 0;scale:1}}
-@keyframes heroDuck{0%{translate:0 0;opacity:1}28%,52%{translate:-16px 115px;opacity:.05}82%{translate:0 -10px;opacity:1}100%{translate:0 0;opacity:1}}
-@keyframes pawDuck{0%,100%{opacity:1;translate:0 0;scale:1}18%,68%{opacity:0;translate:0 -8px;scale:.75}88%{opacity:1;translate:0 2px;scale:1.06}}
-@keyframes holePopIn{0%{translate:0 120px}68%{translate:0 -10px}100%{translate:0 0}}
-@keyframes holeDuck{0%{translate:0 0}28%,52%{translate:0 122px}82%{translate:0 -11px}100%{translate:0 0}}
-@keyframes digBody{0%,100%{rotate:0deg;translate:0 0}14%{rotate:-6deg;translate:-3px 5px}28%{rotate:6deg;translate:3px 2px}42%{rotate:-5deg;translate:-2px 6px}56%{rotate:5deg;translate:2px 2px}72%{rotate:-3deg;translate:-1px 4px}86%{rotate:2deg;translate:1px 0}}
-@keyframes digLegL{0%,100%{rotate:0deg}20%,52%{rotate:-16deg}36%,68%{rotate:8deg}}
-@keyframes digLegR{0%,100%{rotate:0deg}20%,52%{rotate:10deg}36%,68%{rotate:-16deg}}
-@keyframes digLines{0%,100%{opacity:1;translate:0 0}25%,60%{opacity:.4;translate:0 -6px}42%,78%{opacity:1;translate:0 2px}}
+@keyframes heroRabbitIn{0%{opacity:0;translate:0 132px}22%{opacity:1}72%{opacity:1;translate:0 -8px}100%{opacity:1;translate:0 0}}
+@keyframes heroDuck{0%{translate:0 0;opacity:1}28%,52%{translate:0 144px;opacity:.05}82%{translate:0 -10px;opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes holePopIn{0%{translate:0 450px}68%{translate:0 -22px}100%{translate:0 0}}
+@keyframes holeDuck{0%{translate:0 0}28%,52%{translate:0 450px}82%{translate:0 -24px}100%{translate:0 0}}
 @keyframes s1Cursor{0%{translate:28px 24px;opacity:0}18%{opacity:1}42%{translate:-18px -14px;scale:1}54%{translate:-18px -12px;scale:.82}66%{translate:-18px -14px;scale:1}100%{translate:0 0;opacity:1}}
 @keyframes s1Btn{0%,44%,70%,100%{scale:1;translate:0 0}55%{scale:.9;translate:0 2px}64%{scale:1.04;translate:0 -1px}}
 @keyframes s1Pill{0%,50%,100%{scale:1}64%{scale:1.05}}
 @keyframes s2Send{0%,100%{scale:1}24%{scale:.82}44%{scale:1.15}62%{scale:.96}}
 @keyframes s2Bubble{0%,22%{opacity:0;translate:18px 24px;scale:.84}64%{opacity:1;translate:0 -4px;scale:1.04}100%{opacity:1;translate:0 0;scale:1}}
 @keyframes s2Sparks{0%,30%{opacity:.2;scale:.72}60%{opacity:1;scale:1.1}100%{opacity:1;scale:1}}
-@keyframes s3Pop{0%{translate:0 116px}64%{translate:0 -10px}100%{translate:0 0}}
+@keyframes s3Card{0%{opacity:0;translate:0 16px;scale:.92}65%{opacity:1;translate:0 -3px;scale:1.02}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes s3Play{0%,45%{scale:.75}72%{scale:1.12}100%{scale:1}}
 
 @media (prefers-reduced-motion:no-preference){
 html.js .hero-title{animation:titleSettle .34s var(--ease) both}
 html.js .hero-seq{animation:riseIn .42s var(--ease) var(--d,0ms) backwards}
 html.js .hero-phone{animation:riseIn .48s var(--ease) 160ms backwards}
-html.js .hero-doodle{animation:riseIn .4s var(--ease) 360ms backwards}
 html.js .hero-rabbit{animation:heroRabbitIn .38s var(--ease) 380ms backwards}
-html.js .paw-l{animation:pawGrip .2s var(--ease) 650ms backwards}
-html.js .paw-r{animation:pawGrip .2s var(--ease) 690ms backwards}
-html.js .phone-tilt.is-duck .hero-rabbit{animation:heroDuck .86s var(--ease) both}
-html.js .phone-tilt.is-duck .paw{animation:pawDuck .86s var(--ease) both}
+html.js .phone-stage.is-duck .hero-rabbit{animation:heroDuck .86s var(--ease) both}
 
 html.js .reveal:not(.in){opacity:0;translate:0 24px}
 html.js .reveal.in{animation:riseIn .5s var(--ease) var(--d,0ms) backwards}
 
-html.js #how:not(.in) .hole-pop{translate:0 120px}
+html.js #how:not(.in) .hole-pop{translate:0 450px}
 html.js #how.in .hole-pop{animation:holePopIn .52s var(--ease) 120ms backwards}
 html.js .hole-rabbit.is-duck .hole-pop{animation:holeDuck .82s var(--ease) both}
-
-html.js .arrow-doodle:not(.in) path{stroke-dasharray:104;stroke-dashoffset:104}
-html.js .arrow-doodle.in path{stroke-dasharray:104;stroke-dashoffset:0;transition:stroke-dashoffset .36s var(--ease) .26s}
-html.js .arrow-1.in .arr-head{transition-duration:.2s;transition-delay:.52s}
-html.js .arrow-2.in .arr-shaft{transition-delay:.42s}
-html.js .arrow-2.in .arr-head{transition-duration:.2s;transition-delay:.68s}
-
-.dive-body{transform-box:fill-box;transform-origin:50% 100%}
-.dive-leg-l{transform-box:fill-box;transform-origin:85% 95%}
-.dive-leg-r{transform-box:fill-box;transform-origin:15% 95%}
-.dive-lines{transform-box:fill-box;transform-origin:50% 100%}
-html.js .dive.in .dive-body{animation:digBody 1.2s var(--ease) 160ms both}
-html.js .dive.in .dive-leg-l{animation:digLegL 1.2s var(--ease) 160ms both}
-html.js .dive.in .dive-leg-r{animation:digLegR 1.2s var(--ease) 160ms both}
-html.js .dive.in .dive-lines{animation:digLines 1.2s var(--ease) 160ms both}
 
 .step-illus-1.is-play .s1-cursor{animation:s1Cursor 1.05s var(--ease) both}
 .step-illus-1.is-play .s1-btn{animation:s1Btn 1.05s var(--ease) both}
@@ -203,16 +180,16 @@ html.js .dive.in .dive-lines{animation:digLines 1.2s var(--ease) 160ms both}
 .step-illus-2.is-play .s2-send{animation:s2Send .95s var(--ease) both}
 .step-illus-2.is-play .s2-bubble{animation:s2Bubble .95s var(--ease) both}
 .step-illus-2.is-play .s2-sparks{animation:s2Sparks .95s var(--ease) both}
-.step-illus-3.is-play .step3-pop{animation:s3Pop .75s var(--ease) both}
+.step-illus-3.is-play .s3-card{animation:s3Card .75s var(--ease) both}
+.step-illus-3.is-play .s3-play{animation:s3Play .75s var(--ease) both}
 }
 
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.btn,.btn svg,.lift,.app-dot,.textlink svg,.navlinks a::after,.foot a::after,.faq .plus,.free-rabbit,.demo-out,.demo-in,.demo-typing,.demo-ring,.demo-play,.demo-send{transition:none}
+.btn,.btn svg,.lift,.app-dot,.textlink svg,.navlinks a::after,.foot a::after,.faq .plus,.demo-out,.demo-in,.demo-typing,.demo-ring,.demo-play,.demo-send{transition:none}
 .wiggle-scope:has(.cta-main:hover) .ear,.rabbit-eyes.is-blink .eye,.rabbit-eyes.twitch-l .ear-l,.rabbit-eyes.twitch-r .ear-r,.demo-typing.is-on span{animation:none}
 }
 
-.arrow-doodle{position:absolute;z-index:1;top:150px;width:56px;height:40px;pointer-events:none}
 .page{width:100%;overflow-x:hidden;overflow-x:clip;background:#EFEEEA}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .nav-logo{height:48px;width:auto;display:block}
@@ -225,7 +202,7 @@ html{scroll-behavior:auto}
 .card-plat{padding:32px}
 .card-pad{padding:32px;position:relative;overflow:hidden}
 .step{padding:28px;display:flex;flex-direction:column;gap:18px}
-.white{background:#fff}.lilac{background:#D9C6F7}.yellow{background:#F3EC78}.cream{background:#EFEEEA}.black{background:#121212;color:#fff}
+.white{background:#fff}.lilac{background:#D9C6F7}.yellow{background:#F3EC78}.cream{background:#EFEEEA}.purple{background:#5B48A0;color:#fff}
 .plat-name{font-size:40px}
 .f-icon{width:52px;height:52px;border-radius:16px;border:3px solid #121212;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
 .f-title{font-size:32px;margin-bottom:12px}
@@ -261,15 +238,15 @@ html{scroll-behavior:auto}
 .hero-title{font-size:54px}
 .hero-sub{font-size:17px !important}
 .hero-pad{padding:20px 0 56px !important}
-.phone-wrap{transform:scale(.9);transform-origin:top center;margin-top:120px !important;margin-bottom:-64px}
+.phone-wrap{transform:scale(.9);transform-origin:top center;margin-top:146px !important;margin-bottom:-64px}
 .hero-visual{min-height:0 !important}
 .sec-pad{padding-top:56px !important;padding-bottom:64px !important}
 .how-pad{padding-top:112px !important;padding-bottom:64px !important}
 .h2{font-size:44px !important}
 .sec-head{margin-bottom:32px !important}
 .grid3,.steps{grid-template-columns:1fr;gap:22px}
-.arrow-doodle{display:none}
 .step-illus{height:150px !important}
+.s3-video{height:64px !important}
 .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .bento .card-pad{padding:20px !important}
 .bento .f-title{font-size:24px !important}
@@ -279,9 +256,8 @@ html{scroll-behavior:auto}
 .faq-grid,.cta-grid{grid-template-columns:1fr;gap:32px}
 .faq summary{font-size:17px;padding:16px 16px 16px 20px}
 .faq p{font-size:16px;padding:0 20px 20px}
-.dive{width:200px !important}
 .cta-title{font-size:56px !important}
-.qr-wrap{margin:96px auto 0 !important}
+.qr-wrap{margin:148px auto 0 !important}
 .foot-row{flex-direction:column;align-items:flex-start !important}
 .plat-name{font-size:36px !important}
 .card-plat{padding:24px !important}
